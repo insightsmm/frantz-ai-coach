@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "description": "AI Coach for TPO 30 students - Insight Social Media Management",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=18.0.0"
   }
