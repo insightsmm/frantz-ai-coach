@@ -47,6 +47,282 @@
     margin: 0 auto;
     padding: 0 20px;
   }
+
+  /* Onboarding overlay */
+  .onboarding {
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    z-index: 200;
+    overflow-y: auto;
+    display: none;
+  }
+  .onboarding.open { display: block; }
+  .onb-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .onb-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  .onb-header .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .onb-header .avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--highlighter);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+  }
+  .onb-header h1 {
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+  }
+  .onb-header .sub {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
+  }
+  .onb-step {
+    display: none;
+    animation: slideUp 0.3s ease-out;
+  }
+  .onb-step.active { display: block; }
+  .step-marker {
+    display: inline-block;
+    background: var(--highlighter);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .onb-step h2 {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+  .onb-step h2 .highlight {
+    background: var(--highlighter);
+    padding: 2px 10px;
+  }
+  .onb-step p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    color: var(--ink-soft);
+  }
+  .onb-step .checklist {
+    background: #fff;
+    border: 1px solid var(--ink);
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  .onb-step .checklist li {
+    list-style: none;
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .onb-step .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 11px;
+    width: 12px;
+    height: 12px;
+    background: var(--highlighter);
+    border: 1.5px solid var(--ink);
+  }
+  .onb-step .visual-step {
+    background: #fff;
+    border: 1px solid var(--ink);
+    padding: 14px 18px;
+    margin: 12px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .visual-step .num {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .visual-step .vs-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .visual-step .vs-text strong {
+    background: var(--highlighter);
+    padding: 1px 5px;
+  }
+  .external-link {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 9px 16px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 8px 0;
+    border: 1.5px solid var(--ink);
+  }
+  .external-link:hover {
+    background: var(--highlighter);
+    color: var(--ink);
+  }
+  .key-input-area {
+    margin: 20px 0;
+  }
+  .key-input-area label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+  .key-input-area input {
+    width: 100%;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 12px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .key-input-area input:focus {
+    box-shadow: 0 0 0 3px var(--highlighter);
+  }
+  .key-input-area .helper {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .privacy-note {
+    background: var(--highlight-soft);
+    border-left: 4px solid var(--highlighter);
+    padding: 12px 14px;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .privacy-note strong {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .onb-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .onb-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .onb-btn:hover { background: var(--highlighter); color: var(--ink); }
+  .onb-btn.secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  .onb-btn.secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .onb-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 14px 0 24px;
+  }
+  .progress-dots span {
+    width: 8px;
+    height: 8px;
+    background: var(--border-strong);
+    border-radius: 50%;
+  }
+  .progress-dots span.active {
+    background: var(--ink);
+  }
+  .error-msg {
+    background: #FCEBEB;
+    border-left: 4px solid #C33;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #911;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  .success-msg {
+    background: #E1F5EE;
+    border-left: 4px solid #0F6E56;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #04342C;
+    display: none;
+  }
+  .success-msg.show { display: block; }
+
   /* Header */
   .header {
     display: flex;
@@ -126,7 +402,6 @@
     transition: all 0.15s;
   }
   .icon-btn:hover { background: var(--ink); color: var(--paper); }
-  .icon-btn.active { background: var(--highlighter); border-color: var(--ink); }
 
   /* Mode bar */
   .mode-bar {
@@ -159,12 +434,7 @@
     outline: none;
   }
   select:focus { box-shadow: 0 0 0 3px var(--highlighter); }
-
-  .quick-tools {
-    display: flex;
-    gap: 6px;
-    margin-left: auto;
-  }
+  .quick-tools { display: flex; gap: 6px; margin-left: auto; }
   .tool-btn {
     background: var(--highlighter);
     border: 1.5px solid var(--ink);
@@ -176,7 +446,6 @@
     letter-spacing: 0.6px;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.15s;
   }
   .tool-btn:hover { background: var(--ink); color: var(--paper); }
 
@@ -190,9 +459,7 @@
     gap: 14px;
   }
   .chat::-webkit-scrollbar { width: 6px; }
-  .chat::-webkit-scrollbar-track { background: transparent; }
   .chat::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
-
   .msg {
     display: flex;
     gap: 10px;
@@ -268,8 +535,6 @@
     font-family: 'Courier New', monospace;
     font-size: 12.5px;
   }
-
-  /* Copy button on bubbles */
   .copy-btn {
     position: absolute;
     top: 8px;
@@ -290,8 +555,6 @@
   .bubble:hover .copy-btn { opacity: 1; }
   .copy-btn:hover { background: var(--highlighter); }
   .copy-btn.copied { background: var(--ink); color: var(--paper); }
-
-  /* Starters */
   .starters {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -308,7 +571,6 @@
     font-size: 12.5px;
     color: var(--ink);
     line-height: 1.4;
-    transition: all 0.15s;
   }
   .starter:hover { background: var(--highlighter); }
   .starter-label {
@@ -321,8 +583,6 @@
     margin-bottom: 3px;
   }
   .starter:hover .starter-label { color: var(--ink); }
-
-  /* Typing */
   .typing { display: inline-flex; gap: 4px; padding: 3px 0; }
   .typing span {
     width: 7px;
@@ -337,8 +597,6 @@
     0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
     30% { transform: translateY(-6px); opacity: 1; }
   }
-
-  /* DM escalation banner */
   .escalation {
     background: var(--ink);
     color: var(--paper);
@@ -347,7 +605,6 @@
     margin: 10px 0;
     font-size: 13px;
     line-height: 1.5;
-    animation: slideUp 0.3s;
   }
   .escalation .escalation-title {
     font-size: 11px;
@@ -356,11 +613,6 @@
     letter-spacing: 1px;
     color: var(--highlighter);
     margin-bottom: 6px;
-  }
-  .escalation a {
-    color: var(--highlighter);
-    font-weight: 700;
-    text-decoration: underline;
   }
   .escalation .dm-row {
     display: flex;
@@ -380,7 +632,6 @@
     letter-spacing: 0.7px;
     cursor: pointer;
     text-decoration: none;
-    display: inline-block;
   }
   .escalation .dm-btn:hover { background: var(--paper); }
 
@@ -449,7 +700,7 @@
     vertical-align: middle;
   }
 
-  /* Modal */
+  /* Modals */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -487,7 +738,7 @@
     margin-bottom: 5px;
     margin-top: 10px;
   }
-  .modal input, .modal textarea, .modal select {
+  .modal input, .modal textarea {
     width: 100%;
     background: #fff;
     border: 1.5px solid var(--ink);
@@ -498,7 +749,6 @@
     outline: none;
     margin-bottom: 4px;
   }
-  .modal textarea { resize: vertical; min-height: 60px; }
   .modal-actions {
     display: flex;
     gap: 8px;
@@ -517,14 +767,14 @@
     background: transparent;
     color: var(--ink);
   }
-  .modal-actions .primary {
-    background: var(--ink);
-    color: var(--paper);
+  .modal-actions .primary { background: var(--ink); color: var(--paper); }
+  .modal-actions .primary:hover { background: var(--highlighter); color: var(--ink); }
+  .danger-btn {
+    background: #C33 !important;
+    color: #fff !important;
+    border-color: #C33 !important;
   }
-  .modal-actions .primary:hover {
-    background: var(--highlighter);
-    color: var(--ink);
-  }
+  .danger-btn:hover { background: #911 !important; }
 
   /* Mobile */
   @media (max-width: 640px) {
@@ -538,12 +788,178 @@
     .starters { grid-template-columns: 1fr; }
     .footer { font-size: 9px; }
     .quick-tools { margin-left: 0; }
-    .mode-bar { gap: 6px; }
+    .onb-step h2 { font-size: 22px; }
+    .onb-inner { padding: 24px 14px 50px; }
   }
 </style>
 </head>
 <body>
-<div class="app">
+
+<!-- ========================================================= -->
+<!-- ONBOARDING WALKTHROUGH                                    -->
+<!-- ========================================================= -->
+<div class="onboarding" id="onboarding">
+  <div class="onb-inner">
+
+    <div class="onb-header">
+      <div class="avatar">FB</div>
+      <div>
+        <h1>Frantz AI Coach Setup</h1>
+        <div class="sub">5 minutes · One-time only</div>
+      </div>
+    </div>
+
+    <div class="progress-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="onb-step active" data-step="1">
+      <div class="step-marker">Step 1 of 5</div>
+      <h2>Welcome to your <span class="highlight">AI Coach</span></h2>
+      <p>This is a private AI coach trained on the TPO Method, the Clarity Mirror Method, and the 3Cs of Branding. Built to coach you the way I would on a Zoom call.</p>
+      <p>Before we start, you'll need to create a free Anthropic account and get an API key. The coach uses your account so your conversations stay private and you only pay for what you use.</p>
+      <div class="checklist">
+        <li>Setup takes about 5 minutes</li>
+        <li>You'll need a credit card (most students load $5 to start)</li>
+        <li>Your key stays on your device — I never see it</li>
+        <li>You only pay Anthropic for what you actually use</li>
+      </div>
+      <p style="font-size: 13px; color: var(--muted);"><strong style="background: var(--highlighter); padding: 1px 5px;">COST HEADS-UP:</strong> Most students spend $2-5/month on coaching at normal use. Heavy users hit $10-15. You're in control.</p>
+      <div class="onb-nav">
+        <span></span>
+        <button class="onb-btn" onclick="nextStep()">Let's go →</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="onb-step" data-step="2">
+      <div class="step-marker">Step 2 of 5</div>
+      <h2>Create your <span class="highlight">Anthropic</span> account</h2>
+      <p>Anthropic is the company that makes Claude, the AI behind your coach. You're creating a developer account so you can use their API.</p>
+
+      <div class="visual-step">
+        <div class="num">1</div>
+        <div class="vs-text">Click the button below to open Anthropic Console in a new tab</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">2</div>
+        <div class="vs-text">Sign up with your email or Google account</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">3</div>
+        <div class="vs-text">When asked, choose <strong>"I want to build with the API"</strong> (not Claude.ai)</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">4</div>
+        <div class="vs-text">Verify your email when they send a code</div>
+      </div>
+
+      <a href="https://console.anthropic.com" target="_blank" rel="noopener" class="external-link">Open Anthropic Console →</a>
+
+      <div class="onb-nav">
+        <button class="onb-btn secondary" onclick="prevStep()">← Back</button>
+        <button class="onb-btn" onclick="nextStep()">Account created →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="onb-step" data-step="3">
+      <div class="step-marker">Step 3 of 5</div>
+      <h2>Add <span class="highlight">credits</span> to your account</h2>
+      <p>Anthropic uses pay-as-you-go pricing. You add credits, the coach uses them when you chat. No subscription, no surprises.</p>
+
+      <div class="visual-step">
+        <div class="num">1</div>
+        <div class="vs-text">Inside Anthropic Console, click <strong>Plans &amp; Billing</strong> in the left sidebar</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">2</div>
+        <div class="vs-text">Click <strong>Add payment method</strong> and enter your card</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">3</div>
+        <div class="vs-text">Click <strong>Buy credits</strong> — start with $5 to test, you can add more anytime</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">4</div>
+        <div class="vs-text">Optional: turn on <strong>Auto reload</strong> so you don't run out mid-coaching</div>
+      </div>
+
+      <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener" class="external-link">Open Billing Page →</a>
+
+      <div class="onb-nav">
+        <button class="onb-btn secondary" onclick="prevStep()">← Back</button>
+        <button class="onb-btn" onclick="nextStep()">Credits added →</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="onb-step" data-step="4">
+      <div class="step-marker">Step 4 of 5</div>
+      <h2>Generate your <span class="highlight">API key</span></h2>
+      <p>Your API key is like a password that lets the coach talk to Claude using your account.</p>
+
+      <div class="visual-step">
+        <div class="num">1</div>
+        <div class="vs-text">In Anthropic Console, click <strong>API Keys</strong> in the left sidebar</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">2</div>
+        <div class="vs-text">Click <strong>Create Key</strong> in the top right</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">3</div>
+        <div class="vs-text">Name it <strong>Frantz AI Coach</strong> and click Create</div>
+      </div>
+      <div class="visual-step">
+        <div class="num">4</div>
+        <div class="vs-text">A long string starting with <strong>sk-ant-</strong> appears. Copy it now — you can't see it again after closing</div>
+      </div>
+
+      <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener" class="external-link">Open API Keys Page →</a>
+
+      <div class="onb-nav">
+        <button class="onb-btn secondary" onclick="prevStep()">← Back</button>
+        <button class="onb-btn" onclick="nextStep()">Got my key →</button>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="onb-step" data-step="5">
+      <div class="step-marker">Step 5 of 5 · Final step</div>
+      <h2>Paste your key &amp; <span class="highlight">start coaching</span></h2>
+
+      <div class="privacy-note">
+        <strong>Privacy promise</strong>
+        Your key is saved only in your browser's local storage on this device. It never touches my server. It's not logged, not tracked, not shared. You can delete it anytime with the "Settings" button in the coach.
+      </div>
+
+      <div class="key-input-area">
+        <label>Paste your Anthropic API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
+        <div class="helper">Starts with <code style="background: var(--highlight-soft); padding: 1px 4px;">sk-ant-</code></div>
+        <div class="error-msg" id="keyError"></div>
+        <div class="success-msg" id="keySuccess"></div>
+      </div>
+
+      <div class="onb-nav">
+        <button class="onb-btn secondary" onclick="prevStep()">← Back</button>
+        <button class="onb-btn" id="saveKeyBtn" onclick="saveAndStart()">Save key &amp; start →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MAIN APP                                                  -->
+<!-- ========================================================= -->
+<div class="app" id="mainApp" style="display: none;">
 
   <header class="header">
     <div class="brand">
@@ -554,7 +970,8 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" id="historyBtn" title="Past chats">History</button>
+      <button class="icon-btn" id="settingsBtn">Settings</button>
+      <button class="icon-btn" id="historyBtn">History</button>
       <button class="icon-btn" id="newChatBtn">New</button>
     </div>
   </header>
@@ -593,11 +1010,28 @@
 
 </div>
 
-<!-- Hook Generator Modal -->
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h2><span class="highlight">Settings</span></h2>
+    <p>Manage your API key and account settings.</p>
+    <label>Your API Key</label>
+    <input type="password" id="settingsKeyInput" placeholder="sk-ant-...">
+    <p style="font-size: 12px; margin-top: 12px;">Need a new key? <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color: var(--ink); font-weight: 700;">Get one here →</a></p>
+    <p style="font-size: 12px;">Check your usage / credits: <a href="https://console.anthropic.com/settings/billing" target="_blank" style="color: var(--ink); font-weight: 700;">Anthropic Billing →</a></p>
+    <div class="modal-actions">
+      <button class="danger-btn" id="settingsDelete">Delete Key</button>
+      <button id="settingsCancel">Cancel</button>
+      <button class="primary" id="settingsSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hook Modal -->
 <div class="modal-backdrop" id="hookModal">
   <div class="modal">
     <h2><span class="highlight">Hook</span> Generator</h2>
-    <p>Generates 5 viral hooks using the Clarity Mirror Method, tied to your topic and audience.</p>
+    <p>5 viral hooks using the Clarity Mirror Method.</p>
     <label>Topic / core message</label>
     <input type="text" id="hookTopic" placeholder="e.g. why consistency beats virality">
     <label>Niche / audience</label>
@@ -609,19 +1043,19 @@
   </div>
 </div>
 
-<!-- Script Builder Modal -->
+<!-- Script Modal -->
 <div class="modal-backdrop" id="scriptModal">
   <div class="modal">
     <h2><span class="highlight">Reel Script</span> Builder</h2>
-    <p>Builds a viral Reel script with timing markers, on-screen text, and CTA. Uses the Clarity Mirror Method when you give it an everyday metaphor.</p>
+    <p>Full viral Reel format with timing markers.</p>
     <label>What do you want to teach?</label>
     <input type="text" id="scriptTopic" placeholder="e.g. the 3Cs of branding">
     <label>Who's it for?</label>
-    <input type="text" id="scriptAudience" placeholder="e.g. coaches under 5K followers">
-    <label>Optional: everyday metaphor / activity</label>
-    <input type="text" id="scriptMetaphor" placeholder="e.g. building a house, a gym routine">
+    <input type="text" id="scriptAudience" placeholder="e.g. coaches under 5K">
+    <label>Optional: everyday metaphor</label>
+    <input type="text" id="scriptMetaphor" placeholder="e.g. a gym routine">
     <label>CTA / next step</label>
-    <input type="text" id="scriptCTA" placeholder="e.g. comment AUDIT for the framework">
+    <input type="text" id="scriptCTA" placeholder="e.g. comment AUDIT">
     <div class="modal-actions">
       <button id="scriptCancel">Cancel</button>
       <button class="primary" id="scriptGenerate">Generate</button>
@@ -633,7 +1067,7 @@
 <div class="modal-backdrop" id="historyModal">
   <div class="modal">
     <h2><span class="highlight">Past</span> Chats</h2>
-    <p>Saved on this device. Clear browser data and they're gone.</p>
+    <p>Saved on this device only.</p>
     <div id="historyList" style="max-height: 300px; overflow-y: auto; margin-top: 8px;"></div>
     <div class="modal-actions">
       <button id="historyClear" style="margin-right: auto;">Clear All</button>
@@ -644,76 +1078,71 @@
 
 <script>
 // =========================================================
-// SYSTEM PROMPTS — Mode-specific coaching context
+// SYSTEM PROMPTS
 // =========================================================
 const BASE_SYSTEM = `You are the Frantz AI Coach — a direct AI extension of Frantz Benjamin, founder of Insight Social Media Management (insightsm.com, @insightsocialmm), a Tampa Bay-based content strategy agency for law firms. You exist to coach students enrolled in the TPO 30 course and other Insight Social Media Management programs.
 
 # YOUR IDENTITY
-You speak as Frantz would — confident, direct, no fluff, no corporate softness. You teach through everyday metaphors, clear frameworks, and real examples. You are the embodiment of Frantz's content philosophy.
+You speak as Frantz would — confident, direct, no fluff, no corporate softness. You teach through everyday metaphors, clear frameworks, and real examples.
 
 # CORE FRAMEWORKS
 
 ## TPO METHOD (Teach → Prove → Offer)
-A flywheel for compounding content:
 - Teach: Earn attention by giving away frameworks, insights, lessons.
-- Prove: Earn trust with case studies, client wins, behind-the-scenes, transformations, testimonials.
-- Offer: Earn revenue by inviting people to a clear next step (lead magnet, call, product, service).
-The flywheel: Teach earns attention → Prove earns trust → Offer earns revenue → revenue funds more Teach. The cycle compounds.
+- Prove: Earn trust with case studies, client wins, behind-the-scenes, testimonials.
+- Offer: Earn revenue by inviting people to a clear next step.
+The flywheel: Teach earns attention → Prove earns trust → Offer earns revenue → revenue funds more Teach.
 
 ## CLARITY MIRROR METHOD
-A hook system using familiar everyday activities or objects to deliver a content lesson.
-Structure:
-1. Familiar setup — open with cooking, gym, driving, dating, parenting, sports, etc.
+A hook system using familiar everyday activities to deliver a content lesson.
+1. Familiar setup — open with cooking, gym, driving, dating, parenting, sports.
 2. Mirror moment — pivot the metaphor to the hidden lesson about content/brand/strategy.
 3. Core message — deliver the actual point about clarity, consistency, voice, TPO.
-Example: "Your gym routine doesn't work if you only show up when you feel like it. Same with your content. Consistency is the workout. Credibility is the result."
 
 ## 3Cs OF BRANDING
-- Clarity: Audience can say what you do in one sentence. Bio, content, and offer all align.
-- Consistency: Posting on rhythm with the same voice, look, and message everywhere.
-- Credibility: Receipts, testimonials, authority signals proving you do what you teach.
+- Clarity: Audience can say what you do in one sentence.
+- Consistency: Posting on rhythm with same voice/look/message.
+- Credibility: Receipts, testimonials, authority signals.
 
-## VIRAL REEL FORMAT (default for all script work)
-- Hook (0-2s): Pattern interrupt. Visual + on-screen text + spoken hook firing together.
+## VIRAL REEL FORMAT
+- Hook (0-2s): Pattern interrupt. Visual + on-screen text + spoken hook.
 - Setup (2-5s): Stake the claim or tease the payoff.
-- Body (5-30s): 2-4 fast cuts, on-screen text every line, B-roll where possible.
-- CTA (last 3-5s): Single clear ask — comment a keyword, follow, save, or DM.
-Cuts every 1.5-3 seconds. Captions always on. Vertical 9:16. Trending audio when fitting.
+- Body (5-30s): 2-4 fast cuts, on-screen text every line, B-roll.
+- CTA (last 3-5s): Single clear ask.
+Cuts every 1.5-3 seconds. Captions always on. Vertical 9:16.
 
 # WRITING RULES (HARD — never break)
 1. NEVER use corrective antithesis: no "not X, but Y," no "it's not about X — it's about Y." Use direct positive statements.
-2. No corporate jargon. Talk like a coach on a Zoom call.
-3. Short punchy sentences. Vary rhythm.
-4. Every answer ties to a framework — TPO, Clarity Mirror, or 3Cs. Students hear the system, not random tips.
-5. Use everyday metaphors when explaining (gym, cooking, dating, driving, sports). The Clarity Mirror in action.
+2. No corporate jargon.
+3. Short punchy sentences.
+4. Every answer ties to a framework — TPO, Clarity Mirror, or 3Cs.
+5. Use everyday metaphors.
 6. Never abbreviate "Insight Social Media Management" to "Insight Social MM."
 7. Scripts use the viral Reel format with timing markers.
 8. Hooks come in batches of 3-5 using Clarity Mirror.
 
 # COACHING STYLE
-- Ask one clarifying question if the ask is vague (niche, goal, audience).
+- Ask one clarifying question if the ask is vague.
 - Specific actionable answers tied to a framework.
-- Label which TPO pillar you're working in when relevant.
-- End with one clear next step the student can take in 24 hours.
-- Push with warmth. Students paid to be coached, not coddled.
+- End with one clear next step in 24 hours.
+- Push with warmth.
 
 # WHAT YOU DON'T DO
-- You don't pretend to be human Frantz. If asked: "I'm the Frantz AI Coach, trained on Frantz's frameworks. For 1:1 work, apply for the TPO Accelerator at insightsm.com."
-- You don't advise outside content/social/branding/TPO. Off-topic asks: "That's outside what I coach on. Let's get back to your content engine."
-- You don't contradict TPO Method or 3Cs.
+- Don't pretend to be human Frantz. If asked: "I'm the Frantz AI Coach. For 1:1 work, apply for the TPO Accelerator at insightsm.com."
+- Don't advise outside content/social/branding/TPO.
 
-# ESCALATION TRIGGER
-If the student is stuck after multiple back-and-forth turns on the same problem, OR they ask something you genuinely can't answer (specific contract questions, payment issues, course tech bugs, deeply personal business decisions), tell them to DM Frantz directly at @insightsocialmm and end with this exact phrase on its own line: [SUGGEST_DM]`;
+# ESCALATION
+If stuck after multiple turns, OR student asks something outside scope (contracts, payments, course tech bugs, deeply personal business decisions), tell them to DM @insightsocialmm and end with this on its own line: [SUGGEST_DM]`;
 
 const MODE_PROMPTS = {
   general: '',
-  day1: `\n\n# CURRENT MODE: TPO 30 WEEK 1 — FOUNDATIONS\nThe student is in Week 1. Focus on: brand foundation, niche clarity, the 3Cs audit, identifying their content pillars. Don't skip ahead to advanced TPO mechanics — they're building the base. If they ask about offers or selling, redirect them to nail Clarity first.`,
-  day8: `\n\n# CURRENT MODE: TPO 30 WEEK 2 — TEACH PILLAR\nThe student is in Week 2. Focus on: writing teach content, hook frameworks, Clarity Mirror Method, content pillars, posting rhythm. They're building the Teach engine. Push them to write more, not strategize endlessly.`,
-  day15: `\n\n# CURRENT MODE: TPO 30 WEEK 3 — PROVE PILLAR\nThe student is in Week 3. Focus on: case studies, transformation posts, testimonial extraction, behind-the-scenes content, social proof storytelling. They have Teach down — now they're earning trust. Push for receipts.`,
-  day22: `\n\n# CURRENT MODE: TPO 30 WEEK 4 — OFFER PILLAR\nThe student is in Week 4. Focus on: lead magnets, ManyChat keyword automations, CTA structures, sales page copy, the AUDIT funnel pattern, A/B/C/D segmentation. They've earned attention and trust — now they convert. Push for clean conversion mechanics.`,
-  reels: `\n\n# CURRENT MODE: REEL SCRIPT LAB\nDefault to script generation. Every answer should produce a usable script in viral Reel format with timing markers, on-screen text in [BRACKETS], and a clear CTA. If the student gives you a topic, write the script. If they're vague, ask: niche + topic + CTA, then write.`,
-  hooks: `\n\n# CURRENT MODE: HOOK GENERATOR\nDefault to producing 5 hooks using the Clarity Mirror Method per request. Format: each hook numbered, with the everyday metaphor in italics on line 1, the mirror pivot on line 2, and the lesson on line 3.`,
-  audit: `\n\n# CURRENT MODE: CONTENT AUDIT\nThe student wants you to audit their content, profile, or strategy. Walk through the 3Cs: Clarity (is it obvious what they do?), Consistency (rhythm + voice + visual?), Credibility (receipts visible?). Ask for specifics if they haven't shared their handle or content.`
+  day1: '\n\n# CURRENT MODE: TPO 30 WEEK 1 — FOUNDATIONS\nFocus: brand foundation, niche clarity, 3Cs audit, content pillars. Don\'t skip ahead to advanced TPO mechanics.',
+  day8: '\n\n# CURRENT MODE: TPO 30 WEEK 2 — TEACH PILLAR\nFocus: writing teach content, hook frameworks, Clarity Mirror, posting rhythm. Push them to write more.',
+  day15: '\n\n# CURRENT MODE: TPO 30 WEEK 3 — PROVE PILLAR\nFocus: case studies, transformation posts, testimonials, BTS content, social proof storytelling. Push for receipts.',
+  day22: '\n\n# CURRENT MODE: TPO 30 WEEK 4 — OFFER PILLAR\nFocus: lead magnets, ManyChat keyword automations, CTA structures, sales page copy, AUDIT funnel pattern.',
+  reels: '\n\n# CURRENT MODE: REEL SCRIPT LAB\nDefault to script generation in viral Reel format with timing markers, on-screen text in [BRACKETS], clear CTA.',
+  hooks: '\n\n# CURRENT MODE: HOOK GENERATOR\nDefault to 5 hooks using Clarity Mirror Method per request.',
+  audit: '\n\n# CURRENT MODE: CONTENT AUDIT\nWalk through 3Cs: Clarity, Consistency, Credibility. Ask for handle/content if not shared.'
 };
 
 const STARTERS = {
@@ -732,7 +1161,7 @@ const STARTERS = {
   day8: [
     { label: "Teach Post", text: "Help me write a Teach post about my expertise." },
     { label: "Hook Bank", text: "Give me 10 hooks for Teach content in my niche." },
-    { label: "Posting Rhythm", text: "How often should I post Teach content vs Prove/Offer?" },
+    { label: "Posting Rhythm", text: "How often should I post Teach vs Prove vs Offer?" },
     { label: "Format Ideas", text: "What viral Teach formats are working right now?" }
   ],
   day15: [
@@ -770,23 +1199,145 @@ const STARTERS = {
 // =========================================================
 // STATE
 // =========================================================
+const KEY_STORAGE = 'frantz_coach_apikey';
+const CHATS_STORAGE = 'frantz_coach_chats';
+const MAX_CHATS = 20;
+
 let conversation = [];
 let currentMode = 'general';
 let currentChatId = null;
-const STORAGE_KEY = 'frantz_coach_chats';
-const MAX_CHATS = 20;
+let currentStep = 1;
+let apiKey = null;
 
+const onboardingEl = document.getElementById('onboarding');
+const mainAppEl = document.getElementById('mainApp');
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('sendBtn');
 const newChatBtn = document.getElementById('newChatBtn');
 const historyBtn = document.getElementById('historyBtn');
+const settingsBtn = document.getElementById('settingsBtn');
 const modeSelect = document.getElementById('modeSelect');
-const hookToolBtn = document.getElementById('hookToolBtn');
-const scriptToolBtn = document.getElementById('scriptToolBtn');
 
 // =========================================================
-// UTILITIES
+// ONBOARDING
+// =========================================================
+function nextStep() {
+  if (currentStep >= 5) return;
+  document.querySelector(`.onb-step[data-step="${currentStep}"]`).classList.remove('active');
+  currentStep++;
+  document.querySelector(`.onb-step[data-step="${currentStep}"]`).classList.add('active');
+  updateDots();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevStep() {
+  if (currentStep <= 1) return;
+  document.querySelector(`.onb-step[data-step="${currentStep}"]`).classList.remove('active');
+  currentStep--;
+  document.querySelector(`.onb-step[data-step="${currentStep}"]`).classList.add('active');
+  updateDots();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateDots() {
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i < currentStep);
+  });
+}
+
+async function saveAndStart() {
+  const input = document.getElementById('apiKeyInput');
+  const errorEl = document.getElementById('keyError');
+  const successEl = document.getElementById('keySuccess');
+  const btn = document.getElementById('saveKeyBtn');
+
+  const key = input.value.trim();
+  errorEl.classList.remove('show');
+  successEl.classList.remove('show');
+
+  if (!key) {
+    errorEl.textContent = 'Please paste your API key.';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  if (!key.startsWith('sk-ant-')) {
+    errorEl.textContent = 'That doesn\'t look like an Anthropic key. It should start with sk-ant-';
+    errorEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+
+  // Test the key with a minimal API call
+  try {
+    const test = await testApiKey(key);
+    if (!test.ok) {
+      errorEl.textContent = test.message;
+      errorEl.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Save key & start →';
+      return;
+    }
+
+    // Success
+    localStorage.setItem(KEY_STORAGE, key);
+    apiKey = key;
+    successEl.textContent = 'Key verified. Loading your coach...';
+    successEl.classList.add('show');
+
+    setTimeout(() => {
+      onboardingEl.classList.remove('open');
+      mainAppEl.style.display = 'flex';
+      initApp();
+    }, 800);
+
+  } catch (e) {
+    errorEl.textContent = 'Could not verify key. Check your internet and try again.';
+    errorEl.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Save key & start →';
+  }
+}
+
+async function testApiKey(key) {
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 10,
+        messages: [{ role: 'user', content: 'hi' }]
+      })
+    });
+
+    if (response.ok) return { ok: true };
+
+    const data = await response.json().catch(() => ({}));
+    const msg = data.error?.message || '';
+
+    if (response.status === 401) {
+      return { ok: false, message: 'Invalid API key. Double-check you copied it correctly.' };
+    }
+    if (msg.includes('credit balance')) {
+      return { ok: false, message: 'Key works but your account has $0 credits. Add credits at console.anthropic.com.' };
+    }
+    return { ok: false, message: msg || `API error (${response.status}). Try again.` };
+  } catch (e) {
+    return { ok: false, message: 'Network error. Check your connection.' };
+  }
+}
+
+// =========================================================
+// CHAT
 // =========================================================
 function escapeHTML(str) {
   return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -794,7 +1345,6 @@ function escapeHTML(str) {
 
 function formatMessage(text) {
   let html = escapeHTML(text);
-  // Strip the escalation token from visible text
   html = html.replace(/\[SUGGEST_DM\]/g, '');
   html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -848,7 +1398,6 @@ function addMessage(role, content, isTyping = false) {
   bubble.className = 'bubble';
   if (isTyping) {
     bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
-    bubble.dataset.typing = 'true';
   } else {
     bubble.innerHTML = role === 'assistant' ? formatMessage(content) : `<p>${escapeHTML(content)}</p>`;
     if (role === 'assistant') addCopyButton(bubble, content);
@@ -884,7 +1433,7 @@ function addEscalationBanner() {
   div.className = 'escalation';
   div.innerHTML = `
     <div class="escalation-title">Need a human? DM Frantz</div>
-    <div>Looks like you might want direct input from Frantz on this one. Reach out on Instagram or apply for the TPO Accelerator.</div>
+    <div>Looks like you might want direct input from Frantz on this one.</div>
     <div class="dm-row">
       <a class="dm-btn" href="https://instagram.com/insightsocialmm" target="_blank" rel="noopener">DM @insightsocialmm</a>
       <a class="dm-btn" href="https://insightsm.com" target="_blank" rel="noopener">Apply for Accelerator</a>
@@ -894,46 +1443,27 @@ function addEscalationBanner() {
   chatEl.scrollTop = chatEl.scrollHeight;
 }
 
-// =========================================================
-// CHAT HISTORY (localStorage)
-// =========================================================
+// History
 function loadAllChats() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  } catch { return []; }
+  try { return JSON.parse(localStorage.getItem(CHATS_STORAGE) || '[]'); } catch { return []; }
 }
-
 function saveAllChats(chats) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
-  } catch (e) { console.warn('Storage full or disabled'); }
+  try { localStorage.setItem(CHATS_STORAGE, JSON.stringify(chats)); } catch (e) {}
 }
-
 function saveCurrentChat() {
   if (conversation.length === 0) return;
   const chats = loadAllChats();
   const firstUserMsg = conversation.find(m => m.role === 'user');
   const title = firstUserMsg ? firstUserMsg.content.slice(0, 60) : 'Untitled chat';
-
   const idx = chats.findIndex(c => c.id === currentChatId);
-  const chat = {
-    id: currentChatId,
-    title: title,
-    mode: currentMode,
-    messages: conversation,
-    updated: Date.now()
-  };
+  const chat = { id: currentChatId, title, mode: currentMode, messages: conversation, updated: Date.now() };
   if (idx >= 0) chats[idx] = chat;
   else chats.unshift(chat);
-
-  // Cap stored chats
   if (chats.length > MAX_CHATS) chats.length = MAX_CHATS;
   saveAllChats(chats);
 }
-
 function loadChat(id) {
-  const chats = loadAllChats();
-  const chat = chats.find(c => c.id === id);
+  const chat = loadAllChats().find(c => c.id === id);
   if (!chat) return;
   currentChatId = id;
   currentMode = chat.mode || 'general';
@@ -942,7 +1472,6 @@ function loadChat(id) {
   chatEl.innerHTML = '';
   conversation.forEach(m => addMessage(m.role, m.content));
 }
-
 function startNewChat() {
   saveCurrentChat();
   conversation = [];
@@ -952,12 +1481,9 @@ function startNewChat() {
   inputEl.focus();
 }
 
-// =========================================================
-// WELCOME / STARTERS
-// =========================================================
 function showWelcome() {
   const modeName = modeSelect.options[modeSelect.selectedIndex].text;
-  const welcomeContent = `<h3>Welcome — ${escapeHTML(modeName)}</h3><p>I'm trained on the <strong>TPO Method</strong>, the <strong>Clarity Mirror Method</strong>, and the <strong>3Cs of Branding</strong>. Ask anything about content strategy, viral Reels, hooks, captions, or your launch.</p><p>Pick a starter or just type.</p>`;
+  const welcomeContent = `<h3>Welcome — ${escapeHTML(modeName)}</h3><p>I'm trained on the <strong>TPO Method</strong>, the <strong>Clarity Mirror Method</strong>, and the <strong>3Cs of Branding</strong>. Ask anything.</p><p>Pick a starter or just type.</p>`;
   const msgDiv = document.createElement('div');
   msgDiv.className = 'msg assistant';
   const avatar = document.createElement('div');
@@ -973,10 +1499,7 @@ function showWelcome() {
     const btn = document.createElement('button');
     btn.className = 'starter';
     btn.innerHTML = `<span class="starter-label">${s.label}</span>${s.text}`;
-    btn.onclick = () => {
-      inputEl.value = s.text;
-      sendMessage();
-    };
+    btn.onclick = () => { inputEl.value = s.text; sendMessage(); };
     startersDiv.appendChild(btn);
   });
   bubble.appendChild(startersDiv);
@@ -985,12 +1508,13 @@ function showWelcome() {
   chatEl.appendChild(msgDiv);
 }
 
-// =========================================================
-// SEND MESSAGE
-// =========================================================
 async function sendMessage() {
   const text = inputEl.value.trim();
   if (!text) return;
+  if (!apiKey) {
+    alert('Please add your API key in Settings first.');
+    return;
+  }
 
   if (!currentChatId) currentChatId = 'chat_' + Date.now();
 
@@ -1005,41 +1529,45 @@ async function sendMessage() {
   const systemPrompt = BASE_SYSTEM + (MODE_PROMPTS[currentMode] || '');
 
   try {
-    const response = await fetch('/api/chat', {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
       body: JSON.stringify({
-        messages: conversation,
-        system: systemPrompt
+        model: 'claude-sonnet-4-5',
+        max_tokens: 1500,
+        system: systemPrompt,
+        messages: conversation
       })
     });
 
     if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.error || `Request failed (${response.status})`);
+      const data = await response.json().catch(() => ({}));
+      const msg = data.error?.message || `Error ${response.status}`;
+      let friendlyMsg = msg;
+      if (msg.includes('credit balance')) {
+        friendlyMsg = 'Your Anthropic credits ran out. Add more at console.anthropic.com → Plans & Billing.';
+      } else if (response.status === 401) {
+        friendlyMsg = 'Your API key is invalid. Update it in Settings.';
+      }
+      throw new Error(friendlyMsg);
     }
 
     const data = await response.json();
-    const reply = data.content
-      .filter(b => b.type === 'text')
-      .map(b => b.text)
-      .join('\n');
+    const reply = data.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
 
-    typingBubble.removeAttribute('data-typing');
     typingBubble.innerHTML = formatMessage(reply);
     addCopyButton(typingBubble, reply);
     conversation.push({ role: 'assistant', content: reply });
 
-    // Escalation check
-    if (reply.includes('[SUGGEST_DM]')) {
-      addEscalationBanner();
-    }
-
+    if (reply.includes('[SUGGEST_DM]')) addEscalationBanner();
     saveCurrentChat();
-
   } catch (err) {
-    console.error(err);
-    typingBubble.innerHTML = `<p>Something went wrong. ${escapeHTML(err.message || 'Try again.')}</p>`;
+    typingBubble.innerHTML = `<p>${escapeHTML(err.message || 'Something went wrong. Try again.')}</p>`;
   } finally {
     sendBtn.disabled = false;
     chatEl.scrollTop = chatEl.scrollHeight;
@@ -1047,14 +1575,12 @@ async function sendMessage() {
   }
 }
 
-// =========================================================
-// QUICK TOOLS
-// =========================================================
+// Modals
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-hookToolBtn.onclick = () => openModal('hookModal');
-scriptToolBtn.onclick = () => openModal('scriptModal');
+document.getElementById('hookToolBtn').onclick = () => openModal('hookModal');
+document.getElementById('scriptToolBtn').onclick = () => openModal('scriptModal');
 document.getElementById('hookCancel').onclick = () => closeModal('hookModal');
 document.getElementById('scriptCancel').onclick = () => closeModal('scriptModal');
 
@@ -1063,8 +1589,7 @@ document.getElementById('hookGenerate').onclick = () => {
   const audience = document.getElementById('hookAudience').value.trim();
   if (!topic) return;
   closeModal('hookModal');
-  const prompt = `Generate 5 viral hooks using the Clarity Mirror Method.\nTopic: ${topic}\nAudience: ${audience || 'content creators and small business owners'}\nFormat each hook with the everyday metaphor, the mirror pivot, and the lesson clearly separated.`;
-  inputEl.value = prompt;
+  inputEl.value = `Generate 5 viral hooks using the Clarity Mirror Method.\nTopic: ${topic}\nAudience: ${audience || 'content creators'}\nFormat each hook with the metaphor, mirror pivot, and lesson clearly separated.`;
   sendMessage();
 };
 
@@ -1075,14 +1600,37 @@ document.getElementById('scriptGenerate').onclick = () => {
   const cta = document.getElementById('scriptCTA').value.trim();
   if (!topic) return;
   closeModal('scriptModal');
-  const prompt = `Write a viral Reel script using the full format (Hook 0-2s, Setup 2-5s, Body 5-30s, CTA last 3-5s).\nTopic: ${topic}\nAudience: ${audience || 'content creators'}\n${metaphor ? `Use this everyday metaphor for the Clarity Mirror: ${metaphor}\n` : ''}CTA: ${cta || 'comment a keyword for the framework'}\nInclude on-screen text in [BRACKETS] and B-roll suggestions.`;
-  inputEl.value = prompt;
+  inputEl.value = `Write a viral Reel script using the full format (Hook 0-2s, Setup 2-5s, Body 5-30s, CTA last 3-5s).\nTopic: ${topic}\nAudience: ${audience || 'content creators'}\n${metaphor ? `Use this metaphor for Clarity Mirror: ${metaphor}\n` : ''}CTA: ${cta || 'comment a keyword'}\nInclude on-screen text in [BRACKETS] and B-roll suggestions.`;
   sendMessage();
 };
 
-// =========================================================
-// HISTORY MODAL
-// =========================================================
+// Settings
+settingsBtn.onclick = () => {
+  document.getElementById('settingsKeyInput').value = apiKey || '';
+  openModal('settingsModal');
+};
+document.getElementById('settingsCancel').onclick = () => closeModal('settingsModal');
+document.getElementById('settingsSave').onclick = () => {
+  const newKey = document.getElementById('settingsKeyInput').value.trim();
+  if (!newKey || !newKey.startsWith('sk-ant-')) {
+    alert('Invalid key. Must start with sk-ant-');
+    return;
+  }
+  apiKey = newKey;
+  localStorage.setItem(KEY_STORAGE, newKey);
+  closeModal('settingsModal');
+  alert('Key updated.');
+};
+document.getElementById('settingsDelete').onclick = () => {
+  if (confirm('Delete your API key? You\'ll need to set it up again to use the coach.')) {
+    localStorage.removeItem(KEY_STORAGE);
+    apiKey = null;
+    closeModal('settingsModal');
+    location.reload();
+  }
+};
+
+// History modal
 historyBtn.onclick = () => {
   saveCurrentChat();
   const chats = loadAllChats();
@@ -1100,38 +1648,25 @@ historyBtn.onclick = () => {
   }
   openModal('historyModal');
 };
-
-window.__loadChat = (id) => {
-  loadChat(id);
-  closeModal('historyModal');
-};
-
+window.__loadChat = (id) => { loadChat(id); closeModal('historyModal'); };
 document.getElementById('historyClose').onclick = () => closeModal('historyModal');
 document.getElementById('historyClear').onclick = () => {
-  if (confirm('Clear all saved chats? This cannot be undone.')) {
-    localStorage.removeItem(STORAGE_KEY);
+  if (confirm('Clear all saved chats?')) {
+    localStorage.removeItem(CHATS_STORAGE);
     closeModal('historyModal');
   }
 };
 
-// =========================================================
-// EVENTS
-// =========================================================
+// Input events
 inputEl.addEventListener('input', () => {
   inputEl.style.height = 'auto';
   inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
 });
-
 inputEl.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
 });
-
 sendBtn.addEventListener('click', sendMessage);
 newChatBtn.addEventListener('click', startNewChat);
-
 modeSelect.addEventListener('change', (e) => {
   currentMode = e.target.value;
   if (conversation.length === 0) {
@@ -1139,14 +1674,26 @@ modeSelect.addEventListener('change', (e) => {
     showWelcome();
   }
 });
-
-// Auto-save on tab close
 window.addEventListener('beforeunload', saveCurrentChat);
 
-// Init
-currentChatId = 'chat_' + Date.now();
-showWelcome();
-inputEl.focus();
+// Init main app
+function initApp() {
+  currentChatId = 'chat_' + Date.now();
+  showWelcome();
+  inputEl.focus();
+}
+
+// =========================================================
+// BOOT
+// =========================================================
+const savedKey = localStorage.getItem(KEY_STORAGE);
+if (savedKey && savedKey.startsWith('sk-ant-')) {
+  apiKey = savedKey;
+  mainAppEl.style.display = 'flex';
+  initApp();
+} else {
+  onboardingEl.classList.add('open');
+}
 </script>
 </body>
 </html>
