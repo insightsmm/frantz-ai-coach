@@ -1,0 +1,9 @@
+{
+  "name": "frantz-ai-coach",
+  "version": "2.0.0",
+  "description": "AI Coach for TPO 30 students - Insight Social Media Management",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

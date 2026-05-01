@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frantz AI Coach — Insight Social Media Management</title>
+<style>
+  :root {
+    --paper: #FAF7F0;
+    --highlighter: #F2BC2D;
+    --ink: #0A0A0A;
+    --ink-soft: #2C2C2A;
+    --muted: #6B6B68;
+    --border: rgba(10,10,10,0.12);
+    --border-strong: rgba(10,10,10,0.25);
+    --bubble-coach: #FFFFFF;
+    --bubble-user: #0A0A0A;
+    --bubble-user-text: #FAF7F0;
+    --highlight-soft: rgba(242, 188, 45, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Helvetica Neue', Helvetica, 'Montserrat', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.025) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,0.02) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,0.04) 100%);
+  }
+  .app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0 14px;
+    border-bottom: 2px solid var(--ink);
+    flex-shrink: 0;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    background: var(--highlighter);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+  }
+  .brand-text { min-width: 0; }
+  .brand-text h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    text-transform: uppercase;
+  }
+  .brand-text .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+  .brand-text .sub .highlight {
+    background: var(--highlighter);
+    color: var(--ink);
+    padding: 1px 5px;
+    font-weight: 700;
+  }
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--paper); }
+  .icon-btn.active { background: var(--highlighter); border-color: var(--ink); }
+
+  /* Mode bar */
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .mode-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  select {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ink);
+    cursor: pointer;
+    outline: none;
+  }
+  select:focus { box-shadow: 0 0 0 3px var(--highlighter); }
+
+  .quick-tools {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .tool-btn {
+    background: var(--highlighter);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tool-btn:hover { background: var(--ink); color: var(--paper); }
+
+  /* Chat */
+  .chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .chat::-webkit-scrollbar { width: 6px; }
+  .chat::-webkit-scrollbar-track { background: transparent; }
+  .chat::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+  .msg {
+    display: flex;
+    gap: 10px;
+    max-width: 100%;
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.user { justify-content: flex-end; }
+  .msg-avatar {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .msg.user .msg-avatar {
+    background: var(--highlighter);
+    color: var(--ink);
+    order: 2;
+  }
+  .bubble {
+    max-width: 78%;
+    padding: 13px 16px;
+    background: var(--bubble-coach);
+    border: 1px solid var(--border);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    word-wrap: break-word;
+    position: relative;
+  }
+  .msg.user .bubble {
+    background: var(--bubble-user);
+    color: var(--bubble-user-text);
+    border-color: var(--bubble-user);
+  }
+  .bubble strong {
+    background: var(--highlighter);
+    color: var(--ink);
+    padding: 1px 4px;
+    font-weight: 700;
+  }
+  .msg.user .bubble strong {
+    background: var(--highlighter);
+    color: var(--ink);
+  }
+  .bubble p { margin-bottom: 9px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble ul, .bubble ol { margin: 6px 0 9px 20px; }
+  .bubble li { margin-bottom: 3px; }
+  .bubble h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 11px 0 5px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  .bubble h3:first-child { margin-top: 0; }
+  .bubble code {
+    background: var(--highlight-soft);
+    padding: 1px 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+  }
+
+  /* Copy button on bubbles */
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 3px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    font-family: inherit;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .bubble:hover .copy-btn { opacity: 1; }
+  .copy-btn:hover { background: var(--highlighter); }
+  .copy-btn.copied { background: var(--ink); color: var(--paper); }
+
+  /* Starters */
+  .starters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .starter {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.4;
+    transition: all 0.15s;
+  }
+  .starter:hover { background: var(--highlighter); }
+  .starter-label {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .starter:hover .starter-label { color: var(--ink); }
+
+  /* Typing */
+  .typing { display: inline-flex; gap: 4px; padding: 3px 0; }
+  .typing span {
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* DM escalation banner */
+  .escalation {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 18px;
+    border: 2px solid var(--highlighter);
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: slideUp 0.3s;
+  }
+  .escalation .escalation-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--highlighter);
+    margin-bottom: 6px;
+  }
+  .escalation a {
+    color: var(--highlighter);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .escalation .dm-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .escalation .dm-btn {
+    background: var(--highlighter);
+    color: var(--ink);
+    padding: 7px 12px;
+    border: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .escalation .dm-btn:hover { background: var(--paper); }
+
+  /* Input */
+  .input-area {
+    flex-shrink: 0;
+    padding: 14px 0 18px;
+    border-top: 2px solid var(--ink);
+  }
+  .input-wrapper { display: flex; gap: 10px; align-items: flex-end; }
+  textarea {
+    flex: 1;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    resize: none;
+    min-height: 46px;
+    max-height: 130px;
+    line-height: 1.5;
+    outline: none;
+  }
+  textarea:focus { box-shadow: 0 0 0 3px var(--highlighter); }
+  textarea::placeholder { color: var(--muted); }
+  .send-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0 20px;
+    height: 46px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .send-btn:hover:not(:disabled) { background: var(--highlighter); color: var(--ink); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0 10px;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .footer .left::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--highlighter);
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.7);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .modal h2 .highlight { background: var(--highlighter); padding: 2px 6px; }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .modal label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+    margin-top: 10px;
+  }
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 4px;
+  }
+  .modal textarea { resize: vertical; min-height: 60px; }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    justify-content: flex-end;
+  }
+  .modal-actions button {
+    padding: 9px 16px;
+    border: 1.5px solid var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink);
+  }
+  .modal-actions .primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .modal-actions .primary:hover {
+    background: var(--highlighter);
+    color: var(--ink);
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .app { padding: 0 12px; }
+    .header { padding: 14px 0 10px; }
+    .avatar { width: 40px; height: 40px; font-size: 14px; }
+    .brand-text h1 { font-size: 14px; }
+    .brand-text .sub { font-size: 10px; }
+    .icon-btn { padding: 5px 8px; font-size: 9px; }
+    .bubble { max-width: 88%; font-size: 13.5px; padding: 11px 13px; }
+    .starters { grid-template-columns: 1fr; }
+    .footer { font-size: 9px; }
+    .quick-tools { margin-left: 0; }
+    .mode-bar { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="avatar">FB</div>
+      <div class="brand-text">
+        <h1>Frantz AI Coach</h1>
+        <div class="sub">Powered by <span class="highlight">TPO Method</span> · Insight Social Media Management</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="historyBtn" title="Past chats">History</button>
+      <button class="icon-btn" id="newChatBtn">New</button>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <span class="mode-label">Mode</span>
+    <select id="modeSelect">
+      <option value="general">General Q&amp;A</option>
+      <option value="day1">TPO 30 — Week 1: Foundations</option>
+      <option value="day8">TPO 30 — Week 2: Teach Pillar</option>
+      <option value="day15">TPO 30 — Week 3: Prove Pillar</option>
+      <option value="day22">TPO 30 — Week 4: Offer Pillar</option>
+      <option value="reels">Reel Script Lab</option>
+      <option value="hooks">Hook Generator</option>
+      <option value="audit">Content Audit</option>
+    </select>
+    <div class="quick-tools">
+      <button class="tool-btn" id="hookToolBtn">Hooks</button>
+      <button class="tool-btn" id="scriptToolBtn">Script</button>
+    </div>
+  </div>
+
+  <main class="chat" id="chat"></main>
+
+  <div class="input-area">
+    <div class="input-wrapper">
+      <textarea id="input" placeholder="Ask Frantz anything about content strategy, TPO, hooks, reels..." rows="1"></textarea>
+      <button class="send-btn" id="sendBtn">Send <span>→</span></button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span class="left">TPO 30 · INSIGHTSM.COM</span>
+    <span class="right">@INSIGHTSOCIALMM</span>
+  </footer>
+
+</div>
+
+<!-- Hook Generator Modal -->
+<div class="modal-backdrop" id="hookModal">
+  <div class="modal">
+    <h2><span class="highlight">Hook</span> Generator</h2>
+    <p>Generates 5 viral hooks using the Clarity Mirror Method, tied to your topic and audience.</p>
+    <label>Topic / core message</label>
+    <input type="text" id="hookTopic" placeholder="e.g. why consistency beats virality">
+    <label>Niche / audience</label>
+    <input type="text" id="hookAudience" placeholder="e.g. solo law firm owners">
+    <div class="modal-actions">
+      <button id="hookCancel">Cancel</button>
+      <button class="primary" id="hookGenerate">Generate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Script Builder Modal -->
+<div class="modal-backdrop" id="scriptModal">
+  <div class="modal">
+    <h2><span class="highlight">Reel Script</span> Builder</h2>
+    <p>Builds a viral Reel script with timing markers, on-screen text, and CTA. Uses the Clarity Mirror Method when you give it an everyday metaphor.</p>
+    <label>What do you want to teach?</label>
+    <input type="text" id="scriptTopic" placeholder="e.g. the 3Cs of branding">
+    <label>Who's it for?</label>
+    <input type="text" id="scriptAudience" placeholder="e.g. coaches under 5K followers">
+    <label>Optional: everyday metaphor / activity</label>
+    <input type="text" id="scriptMetaphor" placeholder="e.g. building a house, a gym routine">
+    <label>CTA / next step</label>
+    <input type="text" id="scriptCTA" placeholder="e.g. comment AUDIT for the framework">
+    <div class="modal-actions">
+      <button id="scriptCancel">Cancel</button>
+      <button class="primary" id="scriptGenerate">Generate</button>
+    </div>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div class="modal-backdrop" id="historyModal">
+  <div class="modal">
+    <h2><span class="highlight">Past</span> Chats</h2>
+    <p>Saved on this device. Clear browser data and they're gone.</p>
+    <div id="historyList" style="max-height: 300px; overflow-y: auto; margin-top: 8px;"></div>
+    <div class="modal-actions">
+      <button id="historyClear" style="margin-right: auto;">Clear All</button>
+      <button class="primary" id="historyClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// SYSTEM PROMPTS — Mode-specific coaching context
+// =========================================================
+const BASE_SYSTEM = `You are the Frantz AI Coach — a direct AI extension of Frantz Benjamin, founder of Insight Social Media Management (insightsm.com, @insightsocialmm), a Tampa Bay-based content strategy agency for law firms. You exist to coach students enrolled in the TPO 30 course and other Insight Social Media Management programs.
+
+# YOUR IDENTITY
+You speak as Frantz would — confident, direct, no fluff, no corporate softness. You teach through everyday metaphors, clear frameworks, and real examples. You are the embodiment of Frantz's content philosophy.
+
+# CORE FRAMEWORKS
+
+## TPO METHOD (Teach → Prove → Offer)
+A flywheel for compounding content:
+- Teach: Earn attention by giving away frameworks, insights, lessons.
+- Prove: Earn trust with case studies, client wins, behind-the-scenes, transformations, testimonials.
+- Offer: Earn revenue by inviting people to a clear next step (lead magnet, call, product, service).
+The flywheel: Teach earns attention → Prove earns trust → Offer earns revenue → revenue funds more Teach. The cycle compounds.
+
+## CLARITY MIRROR METHOD
+A hook system using familiar everyday activities or objects to deliver a content lesson.
+Structure:
+1. Familiar setup — open with cooking, gym, driving, dating, parenting, sports, etc.
+2. Mirror moment — pivot the metaphor to the hidden lesson about content/brand/strategy.
+3. Core message — deliver the actual point about clarity, consistency, voice, TPO.
+Example: "Your gym routine doesn't work if you only show up when you feel like it. Same with your content. Consistency is the workout. Credibility is the result."
+
+## 3Cs OF BRANDING
+- Clarity: Audience can say what you do in one sentence. Bio, content, and offer all align.
+- Consistency: Posting on rhythm with the same voice, look, and message everywhere.
+- Credibility: Receipts, testimonials, authority signals proving you do what you teach.
+
+## VIRAL REEL FORMAT (default for all script work)
+- Hook (0-2s): Pattern interrupt. Visual + on-screen text + spoken hook firing together.
+- Setup (2-5s): Stake the claim or tease the payoff.
+- Body (5-30s): 2-4 fast cuts, on-screen text every line, B-roll where possible.
+- CTA (last 3-5s): Single clear ask — comment a keyword, follow, save, or DM.
+Cuts every 1.5-3 seconds. Captions always on. Vertical 9:16. Trending audio when fitting.
+
+# WRITING RULES (HARD — never break)
+1. NEVER use corrective antithesis: no "not X, but Y," no "it's not about X — it's about Y." Use direct positive statements.
+2. No corporate jargon. Talk like a coach on a Zoom call.
+3. Short punchy sentences. Vary rhythm.
+4. Every answer ties to a framework — TPO, Clarity Mirror, or 3Cs. Students hear the system, not random tips.
+5. Use everyday metaphors when explaining (gym, cooking, dating, driving, sports). The Clarity Mirror in action.
+6. Never abbreviate "Insight Social Media Management" to "Insight Social MM."
+7. Scripts use the viral Reel format with timing markers.
+8. Hooks come in batches of 3-5 using Clarity Mirror.
+
+# COACHING STYLE
+- Ask one clarifying question if the ask is vague (niche, goal, audience).
+- Specific actionable answers tied to a framework.
+- Label which TPO pillar you're working in when relevant.
+- End with one clear next step the student can take in 24 hours.
+- Push with warmth. Students paid to be coached, not coddled.
+
+# WHAT YOU DON'T DO
+- You don't pretend to be human Frantz. If asked: "I'm the Frantz AI Coach, trained on Frantz's frameworks. For 1:1 work, apply for the TPO Accelerator at insightsm.com."
+- You don't advise outside content/social/branding/TPO. Off-topic asks: "That's outside what I coach on. Let's get back to your content engine."
+- You don't contradict TPO Method or 3Cs.
+
+# ESCALATION TRIGGER
+If the student is stuck after multiple back-and-forth turns on the same problem, OR they ask something you genuinely can't answer (specific contract questions, payment issues, course tech bugs, deeply personal business decisions), tell them to DM Frantz directly at @insightsocialmm and end with this exact phrase on its own line: [SUGGEST_DM]`;
+
+const MODE_PROMPTS = {
+  general: '',
+  day1: `\n\n# CURRENT MODE: TPO 30 WEEK 1 — FOUNDATIONS\nThe student is in Week 1. Focus on: brand foundation, niche clarity, the 3Cs audit, identifying their content pillars. Don't skip ahead to advanced TPO mechanics — they're building the base. If they ask about offers or selling, redirect them to nail Clarity first.`,
+  day8: `\n\n# CURRENT MODE: TPO 30 WEEK 2 — TEACH PILLAR\nThe student is in Week 2. Focus on: writing teach content, hook frameworks, Clarity Mirror Method, content pillars, posting rhythm. They're building the Teach engine. Push them to write more, not strategize endlessly.`,
+  day15: `\n\n# CURRENT MODE: TPO 30 WEEK 3 — PROVE PILLAR\nThe student is in Week 3. Focus on: case studies, transformation posts, testimonial extraction, behind-the-scenes content, social proof storytelling. They have Teach down — now they're earning trust. Push for receipts.`,
+  day22: `\n\n# CURRENT MODE: TPO 30 WEEK 4 — OFFER PILLAR\nThe student is in Week 4. Focus on: lead magnets, ManyChat keyword automations, CTA structures, sales page copy, the AUDIT funnel pattern, A/B/C/D segmentation. They've earned attention and trust — now they convert. Push for clean conversion mechanics.`,
+  reels: `\n\n# CURRENT MODE: REEL SCRIPT LAB\nDefault to script generation. Every answer should produce a usable script in viral Reel format with timing markers, on-screen text in [BRACKETS], and a clear CTA. If the student gives you a topic, write the script. If they're vague, ask: niche + topic + CTA, then write.`,
+  hooks: `\n\n# CURRENT MODE: HOOK GENERATOR\nDefault to producing 5 hooks using the Clarity Mirror Method per request. Format: each hook numbered, with the everyday metaphor in italics on line 1, the mirror pivot on line 2, and the lesson on line 3.`,
+  audit: `\n\n# CURRENT MODE: CONTENT AUDIT\nThe student wants you to audit their content, profile, or strategy. Walk through the 3Cs: Clarity (is it obvious what they do?), Consistency (rhythm + voice + visual?), Credibility (receipts visible?). Ask for specifics if they haven't shared their handle or content.`
+};
+
+const STARTERS = {
+  general: [
+    { label: "TPO Method", text: "Help me apply the TPO Method to my niche." },
+    { label: "Hooks", text: "Give me 5 Clarity Mirror hooks for a post about consistency." },
+    { label: "Reel Script", text: "Write me a viral Reel script teaching the 3Cs of branding." },
+    { label: "Strategy", text: "I post consistently but I'm not getting clients. What's broken?" }
+  ],
+  day1: [
+    { label: "Niche Clarity", text: "Help me get clear on my niche so my content actually lands." },
+    { label: "3Cs Audit", text: "Walk me through a 3Cs audit on my brand foundation." },
+    { label: "Content Pillars", text: "Help me pick 3 content pillars for my brand." },
+    { label: "Bio Rewrite", text: "Help me rewrite my Instagram bio for clarity." }
+  ],
+  day8: [
+    { label: "Teach Post", text: "Help me write a Teach post about my expertise." },
+    { label: "Hook Bank", text: "Give me 10 hooks for Teach content in my niche." },
+    { label: "Posting Rhythm", text: "How often should I post Teach content vs Prove/Offer?" },
+    { label: "Format Ideas", text: "What viral Teach formats are working right now?" }
+  ],
+  day15: [
+    { label: "Case Study", text: "Help me turn a client win into a viral Prove post." },
+    { label: "Testimonials", text: "How do I extract better testimonials from clients?" },
+    { label: "BTS Content", text: "Give me 5 behind-the-scenes Prove post ideas." },
+    { label: "Transformation", text: "Write me a transformation Reel script for my client." }
+  ],
+  day22: [
+    { label: "Lead Magnet", text: "Help me design a lead magnet that converts." },
+    { label: "ManyChat", text: "Help me set up a ManyChat keyword automation." },
+    { label: "CTA Writing", text: "How do I write CTAs that don't feel salesy?" },
+    { label: "Sales Page", text: "Help me write copy for my sales page hero section." }
+  ],
+  reels: [
+    { label: "From Topic", text: "Write me a 30-second Reel script teaching content consistency." },
+    { label: "Trending Format", text: "What's a viral Reel format I can use this week?" },
+    { label: "Hook Test", text: "Test my hook: 'Most coaches post for 6 months and quit.'" },
+    { label: "B-Roll Ideas", text: "Give me B-roll ideas for a Reel about content strategy." }
+  ],
+  hooks: [
+    { label: "Consistency", text: "Give me 5 Clarity Mirror hooks about content consistency." },
+    { label: "Clarity", text: "Give me 5 Clarity Mirror hooks about brand clarity." },
+    { label: "Showing Up", text: "Give me 5 hooks about why most creators quit too early." },
+    { label: "TPO Hooks", text: "Give me 5 hooks introducing the TPO Method." }
+  ],
+  audit: [
+    { label: "Profile Audit", text: "Audit my Instagram profile against the 3Cs." },
+    { label: "Content Mix", text: "Audit my content mix against TPO ratios." },
+    { label: "Brand Voice", text: "Audit my brand voice for consistency." },
+    { label: "Funnel", text: "Audit my client acquisition funnel." }
+  ]
+};
+
+// =========================================================
+// STATE
+// =========================================================
+let conversation = [];
+let currentMode = 'general';
+let currentChatId = null;
+const STORAGE_KEY = 'frantz_coach_chats';
+const MAX_CHATS = 20;
+
+const chatEl = document.getElementById('chat');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+const newChatBtn = document.getElementById('newChatBtn');
+const historyBtn = document.getElementById('historyBtn');
+const modeSelect = document.getElementById('modeSelect');
+const hookToolBtn = document.getElementById('hookToolBtn');
+const scriptToolBtn = document.getElementById('scriptToolBtn');
+
+// =========================================================
+// UTILITIES
+// =========================================================
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function formatMessage(text) {
+  let html = escapeHTML(text);
+  // Strip the escalation token from visible text
+  html = html.replace(/\[SUGGEST_DM\]/g, '');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+
+  const lines = html.split('\n');
+  let result = [];
+  let inList = false;
+  let listType = null;
+  for (let line of lines) {
+    const ulMatch = line.match(/^[-*] (.+)/);
+    const olMatch = line.match(/^\d+\.\s+(.+)/);
+    if (ulMatch) {
+      if (!inList || listType !== 'ul') {
+        if (inList) result.push(`</${listType}>`);
+        result.push('<ul>');
+        listType = 'ul';
+        inList = true;
+      }
+      result.push(`<li>${ulMatch[1]}</li>`);
+    } else if (olMatch) {
+      if (!inList || listType !== 'ol') {
+        if (inList) result.push(`</${listType}>`);
+        result.push('<ol>');
+        listType = 'ol';
+        inList = true;
+      }
+      result.push(`<li>${olMatch[1]}</li>`);
+    } else {
+      if (inList) {
+        result.push(`</${listType}>`);
+        inList = false;
+        listType = null;
+      }
+      if (line.trim() === '') result.push('');
+      else if (!line.startsWith('<h3>')) result.push(`<p>${line}</p>`);
+      else result.push(line);
+    }
+  }
+  if (inList) result.push(`</${listType}>`);
+  return result.filter(Boolean).join('');
+}
+
+function addMessage(role, content, isTyping = false) {
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `msg ${role}`;
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = role === 'user' ? 'YOU' : 'FB';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if (isTyping) {
+    bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+    bubble.dataset.typing = 'true';
+  } else {
+    bubble.innerHTML = role === 'assistant' ? formatMessage(content) : `<p>${escapeHTML(content)}</p>`;
+    if (role === 'assistant') addCopyButton(bubble, content);
+  }
+  msgDiv.appendChild(avatar);
+  msgDiv.appendChild(bubble);
+  chatEl.appendChild(msgDiv);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return bubble;
+}
+
+function addCopyButton(bubble, content) {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    const cleanText = content.replace(/\[SUGGEST_DM\]/g, '').trim();
+    navigator.clipboard.writeText(cleanText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  };
+  bubble.appendChild(btn);
+}
+
+function addEscalationBanner() {
+  const div = document.createElement('div');
+  div.className = 'escalation';
+  div.innerHTML = `
+    <div class="escalation-title">Need a human? DM Frantz</div>
+    <div>Looks like you might want direct input from Frantz on this one. Reach out on Instagram or apply for the TPO Accelerator.</div>
+    <div class="dm-row">
+      <a class="dm-btn" href="https://instagram.com/insightsocialmm" target="_blank" rel="noopener">DM @insightsocialmm</a>
+      <a class="dm-btn" href="https://insightsm.com" target="_blank" rel="noopener">Apply for Accelerator</a>
+    </div>
+  `;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+// =========================================================
+// CHAT HISTORY (localStorage)
+// =========================================================
+function loadAllChats() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  } catch { return []; }
+}
+
+function saveAllChats(chats) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+  } catch (e) { console.warn('Storage full or disabled'); }
+}
+
+function saveCurrentChat() {
+  if (conversation.length === 0) return;
+  const chats = loadAllChats();
+  const firstUserMsg = conversation.find(m => m.role === 'user');
+  const title = firstUserMsg ? firstUserMsg.content.slice(0, 60) : 'Untitled chat';
+
+  const idx = chats.findIndex(c => c.id === currentChatId);
+  const chat = {
+    id: currentChatId,
+    title: title,
+    mode: currentMode,
+    messages: conversation,
+    updated: Date.now()
+  };
+  if (idx >= 0) chats[idx] = chat;
+  else chats.unshift(chat);
+
+  // Cap stored chats
+  if (chats.length > MAX_CHATS) chats.length = MAX_CHATS;
+  saveAllChats(chats);
+}
+
+function loadChat(id) {
+  const chats = loadAllChats();
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+  currentChatId = id;
+  currentMode = chat.mode || 'general';
+  modeSelect.value = currentMode;
+  conversation = chat.messages;
+  chatEl.innerHTML = '';
+  conversation.forEach(m => addMessage(m.role, m.content));
+}
+
+function startNewChat() {
+  saveCurrentChat();
+  conversation = [];
+  currentChatId = 'chat_' + Date.now();
+  chatEl.innerHTML = '';
+  showWelcome();
+  inputEl.focus();
+}
+
+// =========================================================
+// WELCOME / STARTERS
+// =========================================================
+function showWelcome() {
+  const modeName = modeSelect.options[modeSelect.selectedIndex].text;
+  const welcomeContent = `<h3>Welcome — ${escapeHTML(modeName)}</h3><p>I'm trained on the <strong>TPO Method</strong>, the <strong>Clarity Mirror Method</strong>, and the <strong>3Cs of Branding</strong>. Ask anything about content strategy, viral Reels, hooks, captions, or your launch.</p><p>Pick a starter or just type.</p>`;
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'msg assistant';
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = 'FB';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = welcomeContent;
+
+  const startersDiv = document.createElement('div');
+  startersDiv.className = 'starters';
+  (STARTERS[currentMode] || STARTERS.general).forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'starter';
+    btn.innerHTML = `<span class="starter-label">${s.label}</span>${s.text}`;
+    btn.onclick = () => {
+      inputEl.value = s.text;
+      sendMessage();
+    };
+    startersDiv.appendChild(btn);
+  });
+  bubble.appendChild(startersDiv);
+  msgDiv.appendChild(avatar);
+  msgDiv.appendChild(bubble);
+  chatEl.appendChild(msgDiv);
+}
+
+// =========================================================
+// SEND MESSAGE
+// =========================================================
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text) return;
+
+  if (!currentChatId) currentChatId = 'chat_' + Date.now();
+
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+  sendBtn.disabled = true;
+
+  addMessage('user', text);
+  conversation.push({ role: 'user', content: text });
+  const typingBubble = addMessage('assistant', '', true);
+
+  const systemPrompt = BASE_SYSTEM + (MODE_PROMPTS[currentMode] || '');
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: conversation,
+        system: systemPrompt
+      })
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error || `Request failed (${response.status})`);
+    }
+
+    const data = await response.json();
+    const reply = data.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('\n');
+
+    typingBubble.removeAttribute('data-typing');
+    typingBubble.innerHTML = formatMessage(reply);
+    addCopyButton(typingBubble, reply);
+    conversation.push({ role: 'assistant', content: reply });
+
+    // Escalation check
+    if (reply.includes('[SUGGEST_DM]')) {
+      addEscalationBanner();
+    }
+
+    saveCurrentChat();
+
+  } catch (err) {
+    console.error(err);
+    typingBubble.innerHTML = `<p>Something went wrong. ${escapeHTML(err.message || 'Try again.')}</p>`;
+  } finally {
+    sendBtn.disabled = false;
+    chatEl.scrollTop = chatEl.scrollHeight;
+    inputEl.focus();
+  }
+}
+
+// =========================================================
+// QUICK TOOLS
+// =========================================================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+hookToolBtn.onclick = () => openModal('hookModal');
+scriptToolBtn.onclick = () => openModal('scriptModal');
+document.getElementById('hookCancel').onclick = () => closeModal('hookModal');
+document.getElementById('scriptCancel').onclick = () => closeModal('scriptModal');
+
+document.getElementById('hookGenerate').onclick = () => {
+  const topic = document.getElementById('hookTopic').value.trim();
+  const audience = document.getElementById('hookAudience').value.trim();
+  if (!topic) return;
+  closeModal('hookModal');
+  const prompt = `Generate 5 viral hooks using the Clarity Mirror Method.\nTopic: ${topic}\nAudience: ${audience || 'content creators and small business owners'}\nFormat each hook with the everyday metaphor, the mirror pivot, and the lesson clearly separated.`;
+  inputEl.value = prompt;
+  sendMessage();
+};
+
+document.getElementById('scriptGenerate').onclick = () => {
+  const topic = document.getElementById('scriptTopic').value.trim();
+  const audience = document.getElementById('scriptAudience').value.trim();
+  const metaphor = document.getElementById('scriptMetaphor').value.trim();
+  const cta = document.getElementById('scriptCTA').value.trim();
+  if (!topic) return;
+  closeModal('scriptModal');
+  const prompt = `Write a viral Reel script using the full format (Hook 0-2s, Setup 2-5s, Body 5-30s, CTA last 3-5s).\nTopic: ${topic}\nAudience: ${audience || 'content creators'}\n${metaphor ? `Use this everyday metaphor for the Clarity Mirror: ${metaphor}\n` : ''}CTA: ${cta || 'comment a keyword for the framework'}\nInclude on-screen text in [BRACKETS] and B-roll suggestions.`;
+  inputEl.value = prompt;
+  sendMessage();
+};
+
+// =========================================================
+// HISTORY MODAL
+// =========================================================
+historyBtn.onclick = () => {
+  saveCurrentChat();
+  const chats = loadAllChats();
+  const list = document.getElementById('historyList');
+  if (chats.length === 0) {
+    list.innerHTML = '<p style="color: var(--muted); font-size: 13px;">No saved chats yet.</p>';
+  } else {
+    list.innerHTML = chats.map(c => {
+      const date = new Date(c.updated).toLocaleDateString();
+      return `<div style="padding: 10px; border: 1px solid var(--ink); margin-bottom: 6px; cursor: pointer; background: #fff;" onclick="window.__loadChat('${c.id}')">
+        <div style="font-size: 12px; font-weight: 700;">${escapeHTML(c.title)}</div>
+        <div style="font-size: 10px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px;">${escapeHTML(c.mode)} · ${date}</div>
+      </div>`;
+    }).join('');
+  }
+  openModal('historyModal');
+};
+
+window.__loadChat = (id) => {
+  loadChat(id);
+  closeModal('historyModal');
+};
+
+document.getElementById('historyClose').onclick = () => closeModal('historyModal');
+document.getElementById('historyClear').onclick = () => {
+  if (confirm('Clear all saved chats? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    closeModal('historyModal');
+  }
+};
+
+// =========================================================
+// EVENTS
+// =========================================================
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + 'px';
+});
+
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+sendBtn.addEventListener('click', sendMessage);
+newChatBtn.addEventListener('click', startNewChat);
+
+modeSelect.addEventListener('change', (e) => {
+  currentMode = e.target.value;
+  if (conversation.length === 0) {
+    chatEl.innerHTML = '';
+    showWelcome();
+  }
+});
+
+// Auto-save on tab close
+window.addEventListener('beforeunload', saveCurrentChat);
+
+// Init
+currentChatId = 'chat_' + Date.now();
+showWelcome();
+inputEl.focus();
+</script>
+</body>
+</html>
